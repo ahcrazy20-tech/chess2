@@ -16,4 +16,9 @@ class ChessApplication : Application() {
             // Non-blocking: just log. Could send to telemetry or disable features.
         }
     }
+
+    override fun onTerminate() {
+        RuntimeProtection.stopMonitoring()
+        super.onTerminate()
+    }
 }

@@ -59,12 +59,7 @@ android {
     packagingOptions {
         resources.excludes.add("META-INF/*")
         resources.excludes.add("META-INF/services/*")
-        // Anti-ban: Don't strip debug symbols from stockfish native lib
-        doNotStrip.add("**/libstockfish.so")
     }
-
-    // Anti-ban: Network security config
-    networkSecurityConfig = "@xml/network_security_config"
 }
 
 dependencies {

@@ -22,7 +22,14 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled = false
+            // Anti-ban: Enable R8 full optimization and shrinking
+            minifyEnabled = true
+            shrinkResources = true
+            debuggable = false
+            jniDebuggable = false
+            pseudoLocalesEnabled = false
+            zipAlignEnabled = true
+            
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -33,6 +40,8 @@ android {
         }
         debug {
             debuggable true
+            minifyEnabled = false
+            shrinkResources = false
         }
     }
 

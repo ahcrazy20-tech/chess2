@@ -36,6 +36,7 @@
 # Keep MainActivity and ChessApplication
 -keep class com.chesshelper.app.MainActivity { *; }
 -keep class com.chesshelper.app.ChessApplication { *; }
+-keep class com.chesshelper.app.RuntimeProtection { *; }
 
 # Keep Kotlin metadata for reflection
 -keep class kotlin.Metadata { *; }
@@ -56,8 +57,8 @@
 # Keep native library names
 -keep class com.chesshelper.app.BuildConfig { *; }
 
-# Anti-ban: Obfuscate package names aggressively
--repackageclasses ''
+# Anti-ban: Keep package structure for reflection/JNI compatibility
+# -repackageclasses '' removed to avoid breaking reflection
 
 # Anti-ban: Remove logging in release
 -assumenosideeffects class android.util.Log {

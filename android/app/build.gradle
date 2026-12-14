@@ -27,7 +27,6 @@ android {
             shrinkResources = true
             debuggable = false
             jniDebuggable = false
-            renderscriptDebuggable = false
             pseudoLocalesEnabled = false
             zipAlignEnabled = true
             

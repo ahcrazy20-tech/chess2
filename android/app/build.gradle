@@ -22,7 +22,15 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled = false
+            // Anti-ban: Enable R8 full optimization and shrinking
+            minifyEnabled = true
+            shrinkResources = true
+            debuggable = false
+            jniDebuggable = false
+            renderscriptDebuggable = false
+            pseudoLocalesEnabled = false
+            zipAlignEnabled = true
+            
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -33,6 +41,8 @@ android {
         }
         debug {
             debuggable true
+            minifyEnabled = false
+            shrinkResources = false
         }
     }
 
@@ -49,7 +59,12 @@ android {
     packagingOptions {
         resources.excludes.add("META-INF/*")
         resources.excludes.add("META-INF/services/*")
+        // Anti-ban: Don't strip debug symbols from stockfish native lib
+        doNotStrip.add("**/libstockfish.so")
     }
+
+    // Anti-ban: Network security config
+    networkSecurityConfig = "@xml/network_security_config"
 }
 
 dependencies {

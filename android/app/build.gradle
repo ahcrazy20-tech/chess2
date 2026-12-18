@@ -47,6 +47,8 @@ android {
         viewBinding = true
     }
     packagingOptions {
+        // Keep libstockfish.so extracted to nativeLibraryDir so it can be executed (Android 10+ blocks exec elsewhere).
+        jniLibs.useLegacyPackaging = true
         resources.excludes.add("META-INF/*")
         resources.excludes.add("META-INF/services/*")
     }
@@ -57,4 +59,6 @@ dependencies {
     implementation("androidx.activity:activity:1.9.0")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.2")
+
+    testImplementation("junit:junit:4.13.2")
 }

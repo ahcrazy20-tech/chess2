@@ -83,6 +83,38 @@ Not yet implemented (stubs / placeholders): Review, Openings, Puzzles, Stats tab
 conversion (san falls back to UCI); screenshot auto-hide below Android 14 (no public
 broadcast — use FLAG_SECURE / ScreenCaptureDetector on API 34+).
 
+## Family Chess (AI coach + match analysis)
+
+A second launcher icon, **Family Chess**, opens `family/FamilyGameActivity`: a board for playing
+at home, either two people on one phone or against the computer (levels 1-10).
+
+- **Coach explains every move.** After each move the coach rates it (Brilliant, Great, Best,
+  Excellent, Good, Book, Inaccuracy, Mistake, Missed win, Blunder) and says *why* in plain words:
+  captures, forks, checks, threats (including mate threats), discovered attacks, sacrifices,
+  pieces left hanging, development, the centre, passed pawns, and the engine's likely follow-up.
+  For a mistake it shows the opponent's punishing reply and the better move (green arrow).
+- **💡 Hint** shows the engine's best move as an arrow with the explanation.
+- **Match analysis** (`family/GameReviewActivity`) opens when the game ends: accuracy per player
+  (Lichess win-chance formula), an estimated game rating, move-rating counts, accuracy by phase,
+  a winning-chances graph, key moments, move of the game, and a move-by-move replay with the coach.
+
+The rules engine (`chess/`), coach (`coach/`), analyzer (`analysis/`) and UCI client (`engine/`)
+are plain Kotlin with no Android dependencies. Unit tests in `app/src/test` cover move generation
+(perft), SAN, the coach, and full-game analysis against a real Stockfish when one is installed
+(`STOCKFISH_PATH` or `/usr/games/stockfish`).
+
+### Bundling Stockfish for Family Chess
+
+Android 10+ will not execute a binary copied into the app's data folder, so put the arm64
+Stockfish binary in the native-libs folder instead:
+
+```
+android/app/src/main/jniLibs/arm64-v8a/libstockfish.so
+```
+
+`jniLibs.useLegacyPackaging = true` (in `app/build.gradle`) keeps it extracted so it can run.
+Without the binary, two-player games still work; the coach and analysis show "Coach offline".
+
 ## Backend analyze service (optional)
 
 The repo also contains `server.py`, a Flask + python-chess + Stockfish analyze HTTP server
